@@ -1,4 +1,4 @@
-  * {
+* {
         margin: 0;
         box-sizing: border-box;
       }
@@ -51,9 +51,6 @@
         width: 100%;
         font-size: 30px;
       }
-      .correct:focus {
-        color: green;
-      }
 
       .answer:hover {
         background-color: #565454;
@@ -92,6 +89,13 @@
       .footerButton:last-child:hover {
         background-color: rgb(26, 175, 20);
       }
-      .incorrect {
+      .incorrect,
+      .incorrect:hover {
         background-color: red;
+        color: white;
+      }
+      .correct,
+      .correct:hover {
+        background-color: rgb(40, 199, 19);
+        color: white;
       }
