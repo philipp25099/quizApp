@@ -11,14 +11,14 @@
       
     </div>
     <div class="footer">
-      <button class="footerButton">Lösung</button>
+      <button class="footerButton" onclick="showSolution()">Lösung</button>
       <button class="footerButton" onclick="nextQuestion(questions)">
         Weiter
       </button>
     </div>
   </body>
 
-  <script>
+ <script>
     const questions = [
       {
         id: 1,
@@ -154,12 +154,23 @@
       const questionAnswers = document.createElement("div");
       questionAnswers.classList.add("questionAnswers");
 
+      const answersCopy = [];
       question.answers.forEach((answer) => {
+        answersCopy.push(answer);
+      });
+
+      while (answersCopy.length > 0) {
+        const randomPointer = Math.floor(Math.random() * answersCopy.length);
+
+        const answer = answersCopy.splice(randomPointer, 1)[0];
         const answersDiv = document.createElement("button");
+        answersDiv.id = answer.id;
+        answersDiv.setAttribute("onclick", `validate('${answer.id}')`);
         answersDiv.classList.add("answer");
         answersDiv.appendChild(document.createTextNode(answer.text));
         questionAnswers.appendChild(answersDiv);
-      });
+      }
+
       questionDiv.appendChild(questionTitle);
       questionDiv.appendChild(questionAnswers);
 
@@ -188,9 +199,20 @@
 
       if (correctAnswer.id === answerId) {
         alert("richtig");
+        document.getElementById(answerId).classList.add("correct");
       } else {
         alert("falsch");
+        document.getElementById(answerId).classList.add("incorrect");
+        document.getElementById(correctAnswer.id).classList.add("correct");
       }
+    }
+
+    function showSolution() {
+      const correctAnswer = curentQuestion.answers.find((answer) => {
+        return answer.correct;
+      });
+      document.getElementById(correctAnswer.id).classList.add("correct");
     }
   </script>
 </html>
+
