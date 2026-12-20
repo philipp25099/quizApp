@@ -1,0 +1,97 @@
+  * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        text-align: center;
+      }
+
+      /* Äußerer Wrapper für die Frage */
+      .question {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px 40px;
+        margin: 0 auto;
+      }
+
+      .questionTitle {
+        margin-bottom: 30px;
+      }
+
+      /* 2x2 Grid nur für die vier Antwort-Buttons */
+      .questionAnswers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        width: 100%;
+      }
+
+      /* Gemeinsames Basis-Design für alle Buttons */
+      .answer,
+      .footerButton {
+        border-radius: 20px;
+        background-color: rgb(203, 201, 201);
+        color: #464343;
+        text-transform: capitalize;
+        font-weight: bolder;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .answer {
+        padding: 50px;
+        width: 100%;
+        font-size: 30px;
+      }
+      .correct:focus {
+        color: green;
+      }
+
+      .answer:hover {
+        background-color: #565454;
+        color: #ededed;
+      }
+
+      /* Footer-Bereich */
+      .footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        padding: 20px 40px;
+        width: 100%;
+        max-width: 900px;
+        margin: 20px auto 0;
+      }
+
+      .footerButton {
+        font-size: 16px;
+        width: 100%;
+        padding: 15px 0;
+        color: white;
+      }
+
+      .footerButton:first-child {
+        background-color: rgb(223, 39, 39);
+      }
+      .footerButton:first-child:hover {
+        background-color: rgb(180, 25, 25);
+      }
+
+      .footerButton:last-child {
+        background-color: rgb(34, 219, 27);
+      }
+      .footerButton:last-child:hover {
+        background-color: rgb(26, 175, 20);
+      }
+      .incorrect {
+        background-color: red;
+      }
