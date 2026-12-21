@@ -1,4 +1,4 @@
-* {
+      * {
         margin: 0;
         box-sizing: border-box;
       }
@@ -93,6 +93,7 @@
       .incorrect:hover {
         background-color: red;
         color: white;
+        cursor: default;
       }
       .correct,
       .correct:hover {
