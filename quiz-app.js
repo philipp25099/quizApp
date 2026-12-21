@@ -155,23 +155,29 @@ function questionsRandom(question) {
 
   document.getElementById("dislay-question").appendChild(questionDiv);
 }
+let isAnswered = false;
 
 function nextQuestion() {
+  isAnswered = false; // Für die neue Frage wieder freigeben
+
   if (curentQuestion) {
     document.getElementById(String(curentQuestion.id)).remove();
   }
 
   if (curentQuestionPointer + 1 < questions.length) {
     curentQuestionPointer++;
-    curentQuestion = questions[curentQuestionPointer];
   } else {
     curentQuestionPointer = 0;
-    curentQuestion = questions[curentQuestionPointer];
   }
+
+  curentQuestion = questions[curentQuestionPointer];
   questionsRandom(curentQuestion);
 }
 
 function validate(answerId) {
+  if (isAnswered) return; // Weitere Klicks ignorieren
+  isAnswered = true;
+
   const correctAnswer = curentQuestion.answers.find((answer) => {
     return answer.correct;
   });
@@ -187,8 +193,14 @@ function validate(answerId) {
 }
 
 function showSolution() {
+  if (!curentQuestion) return;
+  isAnswered = true; // Sperrt Antworten, nachdem die Lösung gezeigt wurde
+
   const correctAnswer = curentQuestion.answers.find((answer) => {
     return answer.correct;
   });
   document.getElementById(correctAnswer.id).classList.add("correct");
 }
+
+// Erste Frage direkt beim Start laden:
+nextQuestion();
