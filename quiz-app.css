@@ -1,0 +1,152 @@
+:root {
+  --bg-neutral: #cbc9c9;
+  --bg-neutral-hover: #565454;
+  --text-dark: #464343;
+  --color-correct: #28c713;
+  --color-correct-hover: #1aaf14;
+  --color-incorrect: #df2727;
+  --color-incorrect-hover: #b41919;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  text-align: center;
+  background-color: #f9f9f9; /* Leichtes Off-White schont die Augen */
+}
+
+#dislay-question {
+  width: 100%;
+}
+
+/* Äußerer Wrapper für die Frage */
+.question {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px 40px;
+  margin: 0 auto;
+}
+
+.questionTitle {
+  margin-bottom: 30px;
+  font-size: clamp(1.4rem, 3vw, 2rem); /* Passt Schriftgröße dynamisch an */
+}
+
+/* 2x2 Grid nur für die vier Antwort-Buttons */
+.questionAnswers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Gemeinsames Basis-Design für alle Buttons */
+.answer,
+.footerButton {
+  border-radius: 20px;
+  background-color: var(--bg-neutral);
+  color: var(--text-dark);
+  text-transform: capitalize;
+  font-weight: bolder;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s,
+    color 0.2s;
+  user-select: none; /* Verhindert versehentliches Textmarkieren beim Klicken */
+}
+
+/* Leichter Eindrück-Effekt beim Klicken */
+.answer:active:not(.correct):not(.incorrect),
+.footerButton:active {
+  transform: scale(0.98);
+}
+
+.answer {
+  padding: 40px 20px;
+  width: 100%;
+  font-size: 26px;
+}
+
+/* Hover gilt nur, solange die Antwort noch nicht aufgelöst wurde */
+.answer:not(.correct):not(.incorrect):hover {
+  background-color: var(--bg-neutral-hover);
+  color: #ededed;
+}
+
+/* Footer-Bereich */
+.footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1rem;
+  padding: 20px 40px;
+  width: 100%;
+  max-width: 900px;
+  margin: 10px auto 0;
+}
+
+.footerButton {
+  font-size: 16px;
+  width: 200px;
+  padding: 15px 0;
+  color: white;
+}
+
+.footerButton:first-child {
+  background-color: var(--color-incorrect);
+}
+.footerButton:first-child:hover {
+  background-color: var(--color-incorrect-hover);
+}
+
+.footerButton:last-child {
+  background-color: var(--color-correct);
+}
+.footerButton:last-child:hover {
+  background-color: var(--color-correct-hover);
+}
+
+.incorrect {
+  background-color: var(--color-incorrect);
+  color: white;
+  cursor: default;
+}
+
+.correct {
+  background-color: var(--color-correct);
+  color: white;
+  cursor: default;
+}
+
+/* Anpassung für Smartphones & schmale Fenster */
+@media (max-width: 600px) {
+  .question,
+  .footer {
+    padding: 15px 20px;
+  }
+
+  .questionAnswers {
+    grid-template-columns: 1fr; /* 1 Spalte statt 2 */
+    gap: 1rem;
+  }
+
+  .answer {
+    padding: 22px 15px;
+    font-size: 20px;
+  }
+
+  .footerButton {
+    width: 45%;
+  }
+}
