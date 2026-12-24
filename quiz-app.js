@@ -70,7 +70,7 @@ const questions = [
 
       {
         id: "b",
-        text: "Rome",
+        text: "Roma",
         correct: true,
       },
 
