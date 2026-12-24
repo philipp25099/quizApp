@@ -1,7 +1,122 @@
 const questions = [
-  // ... deine Fragen bleiben gleich
-];
+  {
+    id: 1,
+    question: "was ist die Hauptstadt von Deutschland?",
+    answers: [
+      {
+        id: "a",
+        text: "München",
+        correct: false,
+      },
 
+      {
+        id: "b",
+        text: "Berlin",
+        correct: true,
+      },
+
+      {
+        id: "c",
+        text: "Bremen",
+        correct: false,
+      },
+
+      {
+        id: "d",
+        text: "Hamburg",
+        correct: false,
+      },
+    ],
+  },
+
+  {
+    id: 2,
+    question: "was ist die Hauptstadt von Frankreich?",
+    answers: [
+      {
+        id: "a",
+        text: "Lyon",
+        correct: false,
+      },
+
+      {
+        id: "b",
+        text: "Marseille",
+        correct: false,
+      },
+
+      {
+        id: "c",
+        text: "Paris",
+        correct: true,
+      },
+
+      {
+        id: "d",
+        text: "Bordeaux",
+        correct: false,
+      },
+    ],
+  },
+  {
+    id: 3,
+    question: "was ist die Hauptstadt von Italien?",
+    answers: [
+      {
+        id: "a",
+        text: "Bari",
+        correct: false,
+      },
+
+      {
+        id: "b",
+        text: "Rome",
+        correct: true,
+      },
+
+      {
+        id: "c",
+        text: "Florenz",
+        correct: false,
+      },
+
+      {
+        id: "d",
+        text: "Neapel",
+        correct: false,
+      },
+    ],
+  },
+  {
+    id: 4,
+    question: "was ist die Hauptstadt von Dänemark?",
+    answers: [
+      {
+        id: "a",
+        text: "Billund",
+        correct: false,
+      },
+
+      {
+        id: "b",
+        text: "Kopenhagen",
+        correct: true,
+      },
+
+      {
+        id: "c",
+        text: "Randers",
+        correct: false,
+      },
+
+      {
+        id: "d",
+        text: "Skagen",
+        correct: false,
+      },
+    ],
+  },
+];
 const container = document.getElementById("display-question");
 const progressEl = document.getElementById("quiz-progress");
 const btnSolution = document.getElementById("btn-solution");
@@ -23,7 +138,8 @@ function shuffle(items) {
 function updateFooterButtons() {
   btnSolution.disabled = isAnswered || currentIndex >= questions.length;
   btnNext.disabled = !isAnswered && currentIndex < questions.length;
-  btnNext.textContent = currentIndex === questions.length - 1 ? "Ergebnis" : "Weiter";
+  btnNext.textContent =
+    currentIndex === questions.length - 1 ? "Ergebnis" : "Weiter";
 }
 
 function getCorrectAnswer(question) {
@@ -94,7 +210,9 @@ function validate(answerId, clickedBtn) {
   lockAnswers();
 
   const correctAnswer = getCorrectAnswer(questions[currentIndex]);
-  const correctBtn = container.querySelector(`[data-answer-id="${correctAnswer.id}"]`);
+  const correctBtn = container.querySelector(
+    `[data-answer-id="${correctAnswer.id}"]`,
+  );
   const status = document.getElementById("quiz-status");
 
   if (answerId === correctAnswer.id) {
@@ -117,7 +235,9 @@ function showSolution() {
   lockAnswers();
 
   const correctAnswer = getCorrectAnswer(questions[currentIndex]);
-  const correctBtn = container.querySelector(`[data-answer-id="${correctAnswer.id}"]`);
+  const correctBtn = container.querySelector(
+    `[data-answer-id="${correctAnswer.id}"]`,
+  );
   const status = document.getElementById("quiz-status");
 
   correctBtn?.classList.add("correct");
