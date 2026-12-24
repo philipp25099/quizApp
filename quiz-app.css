@@ -1,11 +1,13 @@
 :root {
-  --bg-neutral: #cbc9c9;
-  --bg-neutral-hover: #565454;
-  --text-dark: #464343;
-  --color-correct: #28c713;
-  --color-correct-hover: #1aaf14;
-  --color-incorrect: #df2727;
-  --color-incorrect-hover: #b41919;
+  --bg-page: #f9f9f9;
+  --bg-neutral: #d4d4d8;
+  --bg-neutral-hover: #52525b;
+  --text-dark: #27272a;
+  --color-correct: #15803d;
+  --color-correct-hover: #166534;
+  --color-incorrect: #dc2626;
+  --color-solution: #374151;
+  --color-solution-hover: #1f2937;
   --focus-ring: #1d4ed8;
 }
 
@@ -17,14 +19,35 @@
 body {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   min-height: 100vh;
+  padding-top: clamp(2rem, 8vh, 5rem);
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   text-align: center;
-  background-color: #f9f9f9;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
 }
 
+.quiz {
+  width: 100%;
+  max-width: 900px;
+}
+
+.quiz__header {
+  padding: 0 40px;
+  margin-bottom: 12px;
+}
+
+.quiz__title {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  margin-bottom: 6px;
+}
+
+.quiz__progress {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
 
 #display-question {
   width: 100%;
@@ -32,20 +55,19 @@ body {
 
 .question {
   width: 100%;
-  max-width: 900px;
   padding: 20px 40px;
-  margin: 0 auto;
 }
 
 .questionTitle {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
 #quiz-status {
   margin-bottom: 24px;
+  min-height: 1.5em;
   font-size: 1rem;
-  color: var(--text-dark);
+  font-weight: 600;
 }
 
 .questionAnswers {
@@ -57,17 +79,18 @@ body {
 
 .answer,
 .footerButton {
+  font-family: inherit;
   border-radius: 20px;
   background-color: var(--bg-neutral);
   color: var(--text-dark);
-  text-transform: capitalize;
-  font-weight: bolder;
+  font-weight: 700;
   border: none;
   cursor: pointer;
   transition:
     background-color 0.2s,
     transform 0.1s,
-    color 0.2s;
+    color 0.2s,
+    opacity 0.2s;
   user-select: none;
 }
 
@@ -77,24 +100,23 @@ body {
   outline-offset: 3px;
 }
 
-.answer:active:not(.correct):not(.incorrect):not(:disabled),
+.answer:active:not(:disabled),
 .footerButton:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 .answer {
-  padding: 40px 20px;
+  padding: 36px 20px;
   width: 100%;
-  font-size: clamp(1.1rem, 2.2vw, 1.625rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
 }
 
-.answer:not(.correct):not(.incorrect):not(:disabled):hover {
+.answer:not(:disabled):hover {
   background-color: var(--bg-neutral-hover);
-  color: #ededed;
+  color: #ffffff;
 }
 
 .answer:disabled {
-  opacity: 0.92;
   cursor: default;
 }
 
@@ -106,44 +128,47 @@ body {
   padding: 20px 40px;
   width: 100%;
   max-width: 900px;
-  margin: 10px auto 0;
+  margin-top: 10px;
 }
 
 .footerButton {
   flex: 1 1 0;
   max-width: 240px;
   min-width: 120px;
-  font-size: 16px;
+  font-size: 1rem;
   padding: 15px 18px;
-  color: white;
+  color: #ffffff;
 }
 
-.footerButton:first-child,
-.footerButton--solution {
-  background-color: #374151;
-}
-.footerButton:first-child:hover,
-.footerButton--solution:hover {
-  background-color: #1f2937;
+.footerButton:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
-.footerButton:last-child {
+#btn-solution {
+  background-color: var(--color-solution);
+}
+
+#btn-solution:not(:disabled):hover {
+  background-color: var(--color-solution-hover);
+}
+
+#btn-next {
   background-color: var(--color-correct);
 }
-.footerButton:last-child:hover {
+
+#btn-next:not(:disabled):hover {
   background-color: var(--color-correct-hover);
 }
 
 .incorrect {
   background-color: var(--color-incorrect);
-  color: white;
-  cursor: default;
+  color: #ffffff;
 }
 
 .correct {
   background-color: var(--color-correct);
-  color: white;
-  cursor: default;
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,9 +179,11 @@ body {
 }
 
 @media (max-width: 600px) {
+  .quiz__header,
   .question,
   .footer {
-    padding: 15px 20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .questionAnswers {
@@ -166,7 +193,7 @@ body {
 
   .answer {
     padding: 22px 15px;
-    font-size: 20px;
+    font-size: 1.2rem;
   }
 
   .footerButton {
