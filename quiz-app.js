@@ -41,7 +41,7 @@ const questions = [
   },
 ];
 
-const container = document.getElementById("Display-question"); 
+const container = document.getElementById("display-question"); 
 let currentIndex = -1;
 let currentQuestion = null;
 let isAnswered = false;
