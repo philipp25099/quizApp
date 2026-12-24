@@ -1,18 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>quiz-app</title>
+    <title>Quiz-App</title>
     <link rel="stylesheet" href="quiz-app.css" />
+    <script src="quiz-app.js" defer></script>
   </head>
   <body>
-    <div id="dislay-question"></div>
-    <div class="footer">
-      <button class="footerButton" onclick="showSolution()">Lösung</button>
-      <button class="footerButton" onclick="nextQuestion()">Weiter</button>
-    </div>
-  </body>
+    <main class="quiz" aria-labelledby="quiz-title">
+      <header class="quiz__header">
+        <h1 id="quiz-title" class="quiz__title">Quiz</h1>
+        <p id="quiz-progress" class="quiz__progress" aria-live="polite"></p>
+      </header>
 
-  <script type="text/javascript" src="quiz-app.js"></script>
+      <section id="display-question" class="quiz__stage" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <button id="btn-solution" class="footerButton" type="button">Lösung</button>
+      <button id="btn-next" class="footerButton" type="button">Weiter</button>
+    </footer>
+  </body>
 </html>
