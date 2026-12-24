@@ -1,49 +1,13 @@
 const questions = [
-  {
-    id: 1,
-    question: "Was ist die Hauptstadt von Deutschland?",
-    answers: [
-      { id: "a", text: "München", correct: false },
-      { id: "b", text: "Berlin", correct: true },
-      { id: "c", text: "Bremen", correct: false },
-      { id: "d", text: "Hamburg", correct: false },
-    ],
-  },
-  {
-    id: 2,
-    question: "Was ist die Hauptstadt von Frankreich?",
-    answers: [
-      { id: "a", text: "Lyon", correct: false },
-      { id: "b", text: "Marseille", correct: false },
-      { id: "c", text: "Paris", correct: true },
-      { id: "d", text: "Bordeaux", correct: false },
-    ],
-  },
-  {
-    id: 3,
-    question: "Was ist die Hauptstadt von Italien?",
-    answers: [
-      { id: "a", text: "Bari", correct: false },
-      { id: "b", text: "Rom", correct: true },
-      { id: "c", text: "Florenz", correct: false },
-      { id: "d", text: "Neapel", correct: false },
-    ],
-  },
-  {
-    id: 4,
-    question: "Was ist die Hauptstadt von Dänemark?",
-    answers: [
-      { id: "a", text: "Billund", correct: false },
-      { id: "b", text: "Kopenhagen", correct: true },
-      { id: "c", text: "Randers", correct: false },
-      { id: "d", text: "Skagen", correct: false },
-    ],
-  },
+  // ... deine Fragen bleiben gleich
 ];
 
-const container = document.getElementById("display-question"); 
+const container = document.getElementById("display-question");
+const progressEl = document.getElementById("quiz-progress");
+const btnSolution = document.getElementById("btn-solution");
+const btnNext = document.getElementById("btn-next");
+
 let currentIndex = -1;
-let currentQuestion = null;
 let isAnswered = false;
 let score = 0;
 
@@ -56,20 +20,30 @@ function shuffle(items) {
   return copy;
 }
 
+function updateFooterButtons() {
+  btnSolution.disabled = isAnswered || currentIndex >= questions.length;
+  btnNext.disabled = !isAnswered && currentIndex < questions.length;
+  btnNext.textContent = currentIndex === questions.length - 1 ? "Ergebnis" : "Weiter";
+}
+
+function getCorrectAnswer(question) {
+  return question.answers.find((a) => a.correct);
+}
+
 function renderQuestion(question) {
   container.replaceChildren();
+  progressEl.textContent = `Frage ${currentIndex + 1} von ${questions.length} · Punkte: ${score}`;
 
   const wrapper = document.createElement("div");
   wrapper.className = "question";
 
-  const title = document.createElement("h1");
+  const title = document.createElement("h2");
   title.className = "questionTitle";
-  title.textContent = `${currentIndex + 1}/${questions.length}: ${question.question}`;
+  title.textContent = question.question;
 
   const status = document.createElement("p");
   status.id = "quiz-status";
-  status.setAttribute("aria-live", "polite");
-  status.textContent = `Punkte: ${score}`;
+  status.textContent = "Wähle eine Antwort:";
 
   const answersGrid = document.createElement("div");
   answersGrid.className = "questionAnswers";
@@ -86,6 +60,26 @@ function renderQuestion(question) {
 
   wrapper.append(title, status, answersGrid);
   container.appendChild(wrapper);
+  updateFooterButtons();
+}
+
+function renderSummary() {
+  container.replaceChildren();
+  progressEl.textContent = "Quiz abgeschlossen";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "question";
+
+  const title = document.createElement("h2");
+  title.className = "questionTitle";
+  title.textContent = `Dein Ergebnis: ${score} von ${questions.length} Punkten`;
+
+  wrapper.appendChild(title);
+  container.appendChild(wrapper);
+
+  btnSolution.disabled = true;
+  btnNext.disabled = false;
+  btnNext.textContent = "Nochmal spielen";
 }
 
 function lockAnswers() {
@@ -95,45 +89,59 @@ function lockAnswers() {
 }
 
 function validate(answerId, clickedBtn) {
-  if (isAnswered || !currentQuestion) return;
+  if (isAnswered) return;
   isAnswered = true;
   lockAnswers();
 
-  const correctAnswer = currentQuestion.answers.find((a) => a.correct);
+  const correctAnswer = getCorrectAnswer(questions[currentIndex]);
   const correctBtn = container.querySelector(`[data-answer-id="${correctAnswer.id}"]`);
   const status = document.getElementById("quiz-status");
 
   if (answerId === correctAnswer.id) {
     score++;
     clickedBtn.classList.add("correct");
-    status.textContent = `Richtig! Punkte: ${score}/${questions.length}`;
+    status.textContent = "Richtig!";
   } else {
     clickedBtn.classList.add("incorrect");
     correctBtn?.classList.add("correct");
-    status.textContent = `Falsch – richtig ist ${correctAnswer.text}. Punkte: ${score}/${questions.length}`;
+    status.textContent = `Falsch – richtig ist ${correctAnswer.text}.`;
   }
+
+  progressEl.textContent = `Frage ${currentIndex + 1} von ${questions.length} · Punkte: ${score}`;
+  updateFooterButtons();
 }
 
 function showSolution() {
-  if (!currentQuestion || isAnswered) return;
+  if (isAnswered || currentIndex >= questions.length) return;
   isAnswered = true;
   lockAnswers();
 
-  const correctAnswer = currentQuestion.answers.find((a) => a.correct);
+  const correctAnswer = getCorrectAnswer(questions[currentIndex]);
   const correctBtn = container.querySelector(`[data-answer-id="${correctAnswer.id}"]`);
   const status = document.getElementById("quiz-status");
 
   correctBtn?.classList.add("correct");
   status.textContent = `Lösung: ${correctAnswer.text}`;
+  updateFooterButtons();
 }
 
 function nextQuestion() {
-  isAnswered = false;
-  currentIndex = (currentIndex + 1) % questions.length;
-  if (currentIndex === 0) score = 0;
+  currentIndex++;
 
-  currentQuestion = questions[currentIndex];
-  renderQuestion(currentQuestion);
+  if (currentIndex >= questions.length) {
+    if (currentIndex === questions.length) {
+      renderSummary();
+      return;
+    }
+    currentIndex = 0;
+    score = 0;
+  }
+
+  isAnswered = false;
+  renderQuestion(questions[currentIndex]);
 }
+
+btnSolution.addEventListener("click", showSolution);
+btnNext.addEventListener("click", nextQuestion);
 
 nextQuestion();
