@@ -117,10 +117,10 @@ const questions = [
     ],
   },
 ];
-const container = document.getElementById("display-question");
+const container = document.getElementById("quiz-content");
 const progressEl = document.getElementById("quiz-progress");
-const btnSolution = document.getElementById("btn-solution");
-const btnNext = document.getElementById("btn-next");
+const btnSolution = document.getElementById("quiz-solution-button");
+const btnNext = document.getElementById("quiz-next-button");
 
 let currentIndex = -1;
 let isAnswered = false;
@@ -151,23 +151,23 @@ function renderQuestion(question) {
   progressEl.textContent = `Frage ${currentIndex + 1} von ${questions.length} · Punkte: ${score}`;
 
   const wrapper = document.createElement("div");
-  wrapper.className = "question";
+  wrapper.className = "quiz__question";
 
   const title = document.createElement("h2");
-  title.className = "questionTitle";
+  title.className = "quiz__question-title";
   title.textContent = question.question;
 
   const status = document.createElement("p");
-  status.id = "quiz-status";
+  status.className = "quiz__status";
   status.textContent = "Wähle eine Antwort:";
 
   const answersGrid = document.createElement("div");
-  answersGrid.className = "questionAnswers";
+  answersGrid.className = "quiz__answers";
 
   shuffle(question.answers).forEach((answer) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "answer";
+    btn.className = "quiz__answer";
     btn.dataset.answerId = answer.id;
     btn.textContent = answer.text;
     btn.addEventListener("click", () => validate(answer.id, btn));
@@ -184,10 +184,10 @@ function renderSummary() {
   progressEl.textContent = "Quiz abgeschlossen";
 
   const wrapper = document.createElement("div");
-  wrapper.className = "question";
+  wrapper.className = "quiz__question";
 
   const title = document.createElement("h2");
-  title.className = "questionTitle";
+  title.className = "quiz__question-title";
   title.textContent = `Dein Ergebnis: ${score} von ${questions.length} Punkten`;
 
   wrapper.appendChild(title);
@@ -199,7 +199,7 @@ function renderSummary() {
 }
 
 function lockAnswers() {
-  container.querySelectorAll(".answer").forEach((btn) => {
+  container.querySelectorAll(".quiz__answer").forEach((btn) => {
     btn.disabled = true;
   });
 }
@@ -213,15 +213,15 @@ function validate(answerId, clickedBtn) {
   const correctBtn = container.querySelector(
     `[data-answer-id="${correctAnswer.id}"]`,
   );
-  const status = document.getElementById("quiz-status");
+  const status = container.querySelector(".quiz__status");
 
   if (answerId === correctAnswer.id) {
     score++;
-    clickedBtn.classList.add("correct");
+    clickedBtn.classList.add("quiz__answer--correct");
     status.textContent = "Richtig!";
   } else {
-    clickedBtn.classList.add("incorrect");
-    correctBtn?.classList.add("correct");
+    clickedBtn.classList.add("quiz__answer--incorrect");
+    correctBtn?.classList.add("quiz__answer--correct");
     status.textContent = `Falsch – richtig ist ${correctAnswer.text}.`;
   }
 
@@ -238,9 +238,9 @@ function showSolution() {
   const correctBtn = container.querySelector(
     `[data-answer-id="${correctAnswer.id}"]`,
   );
-  const status = document.getElementById("quiz-status");
+  const status = container.querySelector(".quiz__status");
 
-  correctBtn?.classList.add("correct");
+  correctBtn?.classList.add("quiz__answer--correct");
   status.textContent = `Lösung: ${correctAnswer.text}`;
   updateFooterButtons();
 }
